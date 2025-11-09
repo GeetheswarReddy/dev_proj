@@ -1,0 +1,13 @@
+# Global configuration
+global:
+  scrape_interval: 15s # How frequently to scrape targets
+
+# A list of scrape configurations
+scrape_configs:
+  # Job for our custom system exporter
+  - job_name: 'system-exporter'
+    # This is how Prometheus finds our service.
+    # 'exporter:9001' works because Docker Compose
+    # makes the service 'exporter' available at that hostname.
+    static_configs:
+      - targets: ['exporter:9001']

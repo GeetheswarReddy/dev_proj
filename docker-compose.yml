@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # 1. Our Custom Python Exporter
+  exporter:
+    build: .  # Build the image from the Dockerfile in this directory
+    container_name: system-exporter
+    ports:
+      - "9001:9001"  # Expose port 9001 to the host
+    restart: unless-stopped
+
+  # 2. The Prometheus Monitoring Server
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"  # Expose the Prometheus web UI
+    volumes:
+      # Mount our local prometheus.yml config file into the container
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+    restart: unless-stopped
+
+  # 3. The Grafana Visualization Dashboard
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"  # Expose the Grafana web UI
+    volumes:
+      # This volume persists Grafana data (dashboards, settings)
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+# Define the named volume for Grafana
+volumes:
+  grafana-data:

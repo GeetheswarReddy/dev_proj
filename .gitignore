@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+
+# Virtual Environment
+venv/
+.venv/
+
+# IDE/Editor
+.idea/
+.vscode/
+
+# Docker
+*.log
